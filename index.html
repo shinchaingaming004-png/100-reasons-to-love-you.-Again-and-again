@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Jar of 100 Reasons I Love You ♡</title>
+  <meta name="description" content="For my Lovely, my Guddy, and my favourite little human — a handcrafted jar of 100 heartfelt reasons.">
+  <meta name="theme-color" content="#F8DDE5">
+
+  <!-- Open Graph for pretty link previews on WhatsApp / Telegram / SMS -->
+  <meta property="og:title" content="The Jar of 100 Reasons I Love You ♡">
+  <meta property="og:description" content="Something special for you, Guddy — 100 little reasons, one big love.">
+  <meta property="og:type" content="website">
+
+  <!-- Delicate blush & gold heart favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F8DDE5'/%3E%3Cstop offset='100%25' stop-color='%23D9B77E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFF8F0' stroke='%23D9B77E' stroke-width='2'/%3E%3Cpath d='M32 47 C32 47 13 35 13 23.5 C13 17.5 18 13.5 23 13.5 C27 13.5 30 16 32 19.5 C34 16 37 13.5 41 13.5 C46 13.5 51 17.5 51 23.5 C51 35 32 47 32 47 Z' fill='url(%23g)' stroke='%23BA8295' stroke-width='1.5'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Dancing Script, Cormorant Garamond, Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="scene-opening">
+
+  <!-- Soft atmospheric lighting orbs & subtle paper texture layer -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="light-orb orb-1"></div>
+    <div class="light-orb orb-2"></div>
+    <div class="light-orb orb-3"></div>
+    <div class="light-orb orb-4"></div>
+    <div class="sunbeam"></div>
+    <div class="paper-grain"></div>
+  </div>
+
+  <!-- Live canvas for slow golden sparkles, floating petals & celebration bursts -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle top-right music toggle (hidden gracefully if song.mp3 is absent) -->
+  <button
+    type="button"
+    id="music-toggle"
+    class="music-toggle"
+    aria-label="Play background music"
+    aria-pressed="false"
+    hidden
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span class="bar bar-1"></span>
+      <span class="bar bar-2"></span>
+      <span class="bar bar-3"></span>
+    </span>
+    <span class="music-icon-off" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+        <line x1="3" y1="3" x2="21" y2="21" class="mute-slash"></line>
+      </svg>
+    </span>
+  </button>
+
+  <!-- Audio element (no preload errors shown; managed safely by script.js) -->
+  <audio id="bg-music" loop preload="metadata"></audio>
+
+  <main id="app" class="app-shell">
+
+    <!-- ===================================================
+         SCENE 1: OPENING ENVELOPE & GIFT CARD
+         =================================================== -->
+    <section id="opening-scene" class="scene opening-scene is-active" aria-label="Opening Gift">
+      <div class="opening-inner">
+        <div class="opening-ornament" aria-hidden="true">
+          <svg viewBox="0 0 180 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 12H72" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+            <path d="M108 12H168" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+            <path d="M90 5L94 12L90 19L86 12L90 5Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.22"/>
+            <circle cx="78" cy="12" r="1.5" fill="currentColor" opacity="0.7"/>
+            <circle cx="102" cy="12" r="1.5" fill="currentColor" opacity="0.7"/>
+          </svg>
+        </div>
+
+        <!-- Tactile 3D Envelope -->
+        <div class="envelope-stage" id="envelope-stage" aria-hidden="true">
+          <div class="envelope-aura"></div>
+          <div class="envelope" id="envelope">
+            <!-- Back panel inside envelope -->
+            <div class="envelope-back"></div>
+
+            <!-- Rising warm cream invitation card inside -->
+            <div class="envelope-card">
+              <div class="envelope-card-border">
+                <span class="envelope-card-eyebrow">A Little Keepsake</span>
+                <span class="envelope-card-name">For Guddy ♡</span>
+                <div class="envelope-card-line"></div>
+                <span class="envelope-card-note">100 notes folded with care</span>
+              </div>
+            </div>
+
+            <!-- Warm golden light escaping when opened -->
+            <div class="envelope-light"></div>
+
+            <!-- Left, right & bottom front flaps -->
+            <div class="envelope-flaps-front"></div>
+
+            <!-- Top hinged triangular flap -->
+            <div class="envelope-flap-top">
+              <div class="envelope-flap-inner"></div>
+            </div>
+
+            <!-- Embossed rose-gold wax seal -->
+            <div class="wax-seal" id="wax-seal">
+              <span class="wax-seal-ring"></span>
+              <span class="wax-seal-letter">G</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opening copy -->
+        <div class="opening-copy" id="opening-copy">
+          <h1 class="opening-title" id="opening-headline">Something special for you, Guddy ♡</h1>
+          <p class="opening-subtitle" id="opening-subtext">100 little reasons, one big love.</p>
+          <button type="button" id="open-gift-btn" class="btn btn-primary btn-glow">
+            <span class="btn-label">Open Your Little Gift ♡</span>
+            <span class="btn-shimmer" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         SCENE 2: THE MAIN GLASS JAR
+         =================================================== -->
+    <section id="jar-scene" class="scene jar-scene" aria-label="The Jar of 100 Reasons" aria-hidden="true">
+      <header class="jar-header">
+        <p class="jar-eyebrow">A Keepsake For</p>
+        <h2 class="jar-title" id="jar-title">The Jar of 100 Reasons I Love You ♡</h2>
+        <p class="jar-subtitle" id="jar-subtitle">For my Lovely, my Guddy, and my favourite little human.</p>
+      </header>
+
+      <!-- Interactive Center Glass Jar -->
+      <div class="jar-stage">
+        <div class="jar-halo" aria-hidden="true"></div>
+        <div class="jar-floor-shadow" aria-hidden="true"></div>
+
+        <!-- Rising folded note that emerges from the jar on tap -->
+        <div class="rising-note" id="rising-note" aria-hidden="true">
+          <div class="rising-note-glow"></div>
+          <div class="rising-note-paper">
+            <span class="rising-note-fold"></span>
+            <span class="rising-note-heart">♡</span>
+          </div>
+        </div>
+
+        <!-- Interactive button wrapper around the glass jar -->
+        <button
+          type="button"
+          id="glass-jar-btn"
+          class="glass-jar-btn"
+          aria-label="Tap the jar to pull out a love note"
+        >
+          <div class="jar-assembly" id="jar-assembly">
+            <!-- Hinged Champagne-Gold Lid -->
+            <div class="jar-lid-group" id="jar-lid-group" aria-hidden="true">
+              <div class="lid-cap-top"></div>
+              <div class="lid-cap-body">
+                <div class="lid-knurl"></div>
+              </div>
+              <div class="lid-cap-rim"></div>
+            </div>
+
+            <!-- Glass Neck & Collar -->
+            <div class="jar-neck" aria-hidden="true">
+              <div class="jar-neck-lip"></div>
+              <div class="jar-neck-glass"></div>
+              <div class="jar-opening-glow"></div>
+            </div>
+
+            <!-- Main Translucent Glass Body -->
+            <div class="jar-body" aria-hidden="true">
+              <!-- Soft interior blush-gold glow -->
+              <div class="jar-inner-glow"></div>
+
+              <!-- 3D layered folded paper notes tucked inside -->
+              <div class="jar-notes-pile" id="jar-notes-pile">
+                <!-- Populated & gently animated via JS for organic depth -->
+              </div>
+
+              <!-- Interior firefly dust specks -->
+              <div class="jar-dust">
+                <span class="dust d1"></span>
+                <span class="dust d2"></span>
+                <span class="dust d3"></span>
+                <span class="dust d4"></span>
+                <span class="dust d5"></span>
+                <span class="dust d6"></span>
+              </div>
+
+              <!-- Curved front glass reflections & edge refraction -->
+              <div class="jar-glass-overlay"></div>
+              <div class="jar-reflection-left"></div>
+              <div class="jar-reflection-soft"></div>
+              <div class="jar-reflection-right"></div>
+              <div class="jar-rim-bottom"></div>
+              <div class="jar-base-thickness"></div>
+            </div>
+
+            <!-- Blush-Pink Satin Ribbon & Hanging Tag -->
+            <div class="jar-ribbon" aria-hidden="true">
+              <div class="ribbon-band"></div>
+              <div class="ribbon-bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-tail tail-left"></span>
+                <span class="bow-tail tail-right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="jar-tag">
+                <span class="tag-string"></span>
+                <div class="tag-card">
+                  <span class="tag-hole"></span>
+                  <span class="tag-text">Guddy ♡</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtle floating sparkles right around the jar -->
+            <span class="jar-sparkle sp-1" aria-hidden="true">✦</span>
+            <span class="jar-sparkle sp-2" aria-hidden="true">✦</span>
+            <span class="jar-sparkle sp-3" aria-hidden="true">·</span>
+            <span class="jar-sparkle sp-4" aria-hidden="true">✦</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Subtle Hint & Controls Below Jar -->
+      <div class="jar-footer">
+        <p class="jar-hint" id="jar-hint">Tap the jar to pull out a little reason</p>
+
+        <div class="jar-actions">
+          <button type="button" id="open-keepsake-btn" class="progress-chip" aria-label="View opened reasons keepsake">
+            <span class="progress-dot" aria-hidden="true"></span>
+            <span id="progress-label">0 of 100 opened</span>
+          </button>
+
+          <button type="button" id="jar-letter-btn" class="btn-link">
+            Read My Special Letter
+          </button>
+        </div>
+
+        <button type="button" id="replay-final-btn" class="btn-link btn-link-soft" hidden>
+          Read the Final Truth Again ♡
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         OVERLAY: UNFOLDED LOVE NOTE
+         =================================================== -->
+    <div
+      id="note-overlay"
+      class="overlay note-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="note-number"
+      aria-hidden="true"
+    >
+      <div class="overlay-scrim" id="note-scrim"></div>
+
+      <article class="note-card" id="note-card">
+        <div class="note-glow-aura" aria-hidden="true"></div>
+
+        <!-- Delicate paper crease & gold border framing -->
+        <div class="note-inner-frame">
+          <!-- Decorative corner flourishes -->
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+
+          <div class="note-top-meta">
+            <button type="button" class="note-nav-btn" id="note-prev-btn" aria-label="Previous reason">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <span class="note-number" id="note-number">REASON NO. 01 ♡</span>
+
+            <button type="button" class="note-nav-btn" id="note-next-mini-btn" aria-label="Next reason">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="note-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-gem"></span>
+            <span class="divider-line"></span>
+          </div>
+
+          <p class="note-message" id="note-message">
+            I love how even an ordinary day feels quietly special when you're part of it.
+          </p>
+
+          <p class="note-whisper" id="note-whisper" hidden>
+            You just opened the very last note in your jar ♡
+          </p>
+
+          <div class="note-progress-track" aria-hidden="true">
+            <div class="note-progress-fill" id="note-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Note Actions -->
+        <div class="note-actions">
+          <button type="button" id="another-reason-btn" class="btn btn-primary btn-block">
+            <span class="btn-label" id="another-reason-label">Another Little Reason ♡</span>
+          </button>
+
+          <button type="button" id="put-back-btn" class="btn btn-secondary btn-block">
+            Put My Note Back
+          </button>
+
+          <button type="button" id="note-letter-btn" class="btn-link">
+            Read My Special Letter
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ===================================================
+         OVERLAY: SPECIAL LETTER ("A LETTER JUST FOR YOU")
+         =================================================== -->
+    <div
+      id="letter-overlay"
+      class="overlay letter-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="letter-heading"
+      aria-hidden="true"
+    >
+      <div class="overlay-scrim" id="letter-scrim"></div>
+
+      <article class="letter-sheet" id="letter-sheet">
+        <button type="button" class="sheet-close" id="letter-close-btn" aria-label="Close letter">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="letter-frame">
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+
+          <div class="letter-wax-mini" aria-hidden="true">♡</div>
+
+          <p class="letter-eyebrow" id="letter-eyebrow">A Letter Just For You</p>
+          <h2 class="letter-greeting" id="letter-heading">My dearest Guddy,</h2>
+
+          <div class="letter-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-gem"></span>
+            <span class="divider-line"></span>
+          </div>
+
+          <div class="letter-body" id="letter-body">
+            <!-- Populated cleanly from reasons.js -->
+          </div>
+
+          <div class="letter-signoff">
+            <p class="letter-closing" id="letter-closing">With all my warmth and love,</p>
+            <p class="letter-signature" id="letter-signature">Always yours ♡</p>
+          </div>
+        </div>
+
+        <div class="letter-actions">
+          <button type="button" id="letter-back-btn" class="btn btn-primary">
+            Back To My Little Jar ♡
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ===================================================
+         OVERLAY: KEEPSAKE INDEX (ALL 100 REASONS)
+         =================================================== -->
+    <div
+      id="keepsake-overlay"
+      class="overlay keepsake-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="keepsake-title"
+      aria-hidden="true"
+    >
+      <div class="overlay-scrim" id="keepsake-scrim"></div>
+
+      <div class="keepsake-sheet">
+        <div class="keepsake-header">
+          <div>
+            <p class="keepsake-eyebrow">Your Little Collection</p>
+            <h2 class="keepsake-title" id="keepsake-title">100 Folded Notes</h2>
+          </div>
+          <button type="button" class="sheet-close" id="keepsake-close-btn" aria-label="Close collection">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <p class="keepsake-meta" id="keepsake-meta">
+          Tap any opened note to read it again, or peek ahead whenever you like.
+        </p>
+
+        <div class="keepsake-grid" id="keepsake-grid" role="list">
+          <!-- Populated dynamically with buttons 01..100 -->
+        </div>
+
+        <div class="keepsake-footer">
+          <button type="button" id="keepsake-letter-btn" class="btn-link">
+            Read My Special Letter
+          </button>
+          <button type="button" id="keepsake-reset-btn" class="btn-link btn-link-muted">
+            Refold &amp; Start Fresh
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         SCENE 3: FINAL CLOSING SCENE
+         =================================================== -->
+    <section id="final-scene" class="scene final-scene" aria-label="Final Love Note" aria-hidden="true">
+      <div class="final-inner">
+        <div class="final-glow-ring" aria-hidden="true"></div>
+
+        <!-- Soft miniature luminous jar echo -->
+        <div class="final-jar-echo" aria-hidden="true">
+          <div class="echo-lid"></div>
+          <div class="echo-body">
+            <div class="echo-heart">♡</div>
+          </div>
+        </div>
+
+        <div class="final-ornament" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-gem"></span>
+          <span class="divider-line"></span>
+        </div>
+
+        <p class="final-eyebrow" id="final-eyebrow">
+          Out of all the little reasons, there's one big truth.
+        </p>
+
+        <h2 class="final-message" id="final-message">
+          I love you, Lovely. And I'm grateful for all the little moments that make us us. ♡
+        </h2>
+
+        <div class="final-actions">
+          <button type="button" id="final-back-btn" class="btn btn-primary btn-glow">
+            <span class="btn-label" id="final-back-label">Back To My Little Jar ♡</span>
+            <span class="btn-shimmer" aria-hidden="true"></span>
+          </button>
+          <button type="button" id="final-letter-btn" class="btn-link">
+            Read My Special Letter
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="reasons.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
